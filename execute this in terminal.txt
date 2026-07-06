@@ -1,0 +1,9 @@
+# 1. Change directories to your actual project folder
+cd "C:\Users\...\ToDo"
+
+# 2. Add the Qt paths to this new session
+$env:PATH += ";C:\Qt\Tools\CMake_64\bin;C:\Qt\Tools\Ninja;C:\Qt\Tools\mingw1310_64\bin;C:\Qt\6.11.1\mingw_64\bin"
+
+# 3. Build and launch
+cmake --build build
+.\build\ToDo.exe

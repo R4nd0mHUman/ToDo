@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+
+ <widget class="QMainWindow" name="MainWindow">
+
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>700</height>
+   </rect>
+  </property>
+
+  <property name="windowTitle">
+   <string>ToDo</string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+
+   <layout class="QVBoxLayout" name="mainLayout">
+
+    <!-- CLOCK -->
+    <item>
+     <widget class="QLabel" name="clockLabel">
+      <property name="font">
+       <font>
+        <pointsize>32</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>12:00:00</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+
+    <!-- TIMER TYPE -->
+    <item>
+     <layout class="QHBoxLayout" name="timerTypeLayout">
+
+      <item>
+       <widget class="QLabel" name="timerTypeLabel">
+        <property name="text">
+         <string>Timer Type:</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QComboBox" name="timerTypeComboBox">
+        <item>
+         <property name="text">
+          <string>Stopwatch</string>
+         </property>
+        </item>
+
+        <item>
+         <property name="text">
+          <string>Countdown</string>
+         </property>
+        </item>
+
+        <item>
+         <property name="text">
+          <string>Pomodoro</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+
+     </layout>
+    </item>
+
+    <!-- STACKED TIMER PAGES -->
+    <item>
+     <widget class="QStackedWidget" name="timerStack">
+
+      <!-- ===================================== -->
+      <!-- STOPWATCH PAGE -->
+      <!-- ===================================== -->
+
+      <widget class="QWidget" name="stopwatchPage">
+
+       <layout class="QVBoxLayout" name="stopwatchPageLayout">
+
+        <item>
+         <widget class="QLabel" name="stopwatchLabel">
+          <property name="font">
+           <font>
+            <pointsize>32</pointsize>
+           </font>
+          </property>
+          <property name="text">
+           <string>00:00:00</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="stopwatchButtonsLayout">
+
+          <item>
+           <widget class="QPushButton" name="startButton">
+            <property name="text">
+             <string>Start</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="pauseButton">
+            <property name="text">
+             <string>Pause</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="resetButton">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+       </layout>
+
+      </widget>
+
+      <!-- ===================================== -->
+      <!-- COUNTDOWN PAGE -->
+      <!-- ===================================== -->
+
+      <widget class="QWidget" name="countdownPage">
+
+       <layout class="QVBoxLayout" name="countdownPageLayout">
+
+        <item>
+         <layout class="QHBoxLayout" name="countdownSettingsLayout">
+
+          <item>
+           <widget class="QLabel" name="countdownDurationLabel">
+            <property name="text">
+             <string>Duration:</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QSpinBox" name="countdownSpinBox">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>1440</number>
+            </property>
+            <property name="value">
+             <number>10</number>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLabel" name="countdownMinutesLabel">
+            <property name="text">
+             <string>minutes</string>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="countdownLabel">
+          <property name="font">
+           <font>
+            <pointsize>32</pointsize>
+           </font>
+          </property>
+          <property name="text">
+           <string>10:00</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="countdownButtonLayout">
+
+          <item>
+           <widget class="QPushButton" name="countdownStartButton">
+            <property name="text">
+             <string>Start</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="countdownPauseButton">
+            <property name="text">
+             <string>Pause</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="countdownResetButton">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+       </layout>
+
+      </widget>
+
+      <!-- ===================================== -->
+      <!-- POMODORO PAGE -->
+      <!-- ===================================== -->
+
+      <widget class="QWidget" name="pomodoroPage">
+
+       <layout class="QVBoxLayout" name="pomodoroPageLayout">
+
+        <item>
+         <layout class="QFormLayout" name="pomodoroSettingsLayout">
+
+          <item row="0" column="0">
+           <widget class="QLabel" name="focusLabel">
+            <property name="text">
+             <string>Focus:</string>
+            </property>
+           </widget>
+          </item>
+
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="workSpinBox">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>120</number>
+            </property>
+            <property name="value">
+             <number>25</number>
+            </property>
+           </widget>
+          </item>
+
+          <item row="1" column="0">
+           <widget class="QLabel" name="breakLabel">
+            <property name="text">
+             <string>Break:</string>
+            </property>
+           </widget>
+          </item>
+
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="breakSpinBox">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+
+          <item row="2" column="0">
+           <widget class="QLabel" name="sessionsLabel">
+            <property name="text">
+             <string>Sessions:</string>
+            </property>
+           </widget>
+          </item>
+
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="sessionSpinBox">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>20</number>
+            </property>
+            <property name="value">
+             <number>4</number>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="pomodoroModeLabel">
+          <property name="text">
+           <string></string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="pomodoroLabel">
+          <property name="font">
+           <font>
+            <pointsize>32</pointsize>
+           </font>
+          </property>
+          <property name="text">
+           <string>25:00</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QLabel" name="sessionStatusLabel">
+          <property name="text">
+           <string></string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="pomodoroButtonLayout">
+
+          <item>
+           <widget class="QPushButton" name="pomodoroStartButton">
+            <property name="text">
+             <string>Start</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="pomodoroPauseButton">
+            <property name="text">
+             <string>Pause</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="pomodoroResetButton">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+       </layout>
+
+      </widget>
+
+     </widget>
+    </item>
+
+    <!-- TASK INPUT -->
+    <item>
+     <layout class="QHBoxLayout" name="taskInputLayout">
+
+      <item>
+       <widget class="QLineEdit" name="taskInput">
+        <property name="placeholderText">
+         <string>Enter task...</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QPushButton" name="addTaskButton">
+        <property name="text">
+         <string>Add</string>
+        </property>
+       </widget>
+      </item>
+
+     </layout>
+    </item>
+
+    <!-- TASK LIST -->
+    <item>
+     <widget class="QListWidget" name="taskList"/>
+    </item>
+
+   </layout>
+
+  </widget>
+
+  <widget class="QMenuBar" name="menubar"/>
+
+  <widget class="QStatusBar" name="statusbar"/>
+
+ </widget>
+
+ <resources/>
+ <connections/>
+</ui>
